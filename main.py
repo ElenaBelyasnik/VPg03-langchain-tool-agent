@@ -45,11 +45,8 @@ def canonicalize_care_tips(care_tips: list[str], breed: str) -> list[str]:
     for tip in care_tips:
         k = normalize(tip)
         if k in lookup:
-            result_tip = lookup[k]
-            print(f"[canon] breed={breed} tip={tip!r} matched={k in lookup} result={result_tip!r}")
-            result.append(result_tip)
+            result.append(lookup[k])
         else:
-            print(f"[canon] breed={breed} tip={tip!r} matched={k in lookup} result={tip!r}")
             result.append(tip)
     
     return result
@@ -406,7 +403,6 @@ def run_question_two_pass(agent_search, agent_pack, question: str, thread_id: st
     
     # Собираем sources из первого прохода
     sources, origin = collect_sources(search_response["messages"])
-    print(f"[sources] origin={origin} count={len(sources)}")
     
     # Usage из первого прохода
     if search_response.get("messages"):
@@ -483,6 +479,9 @@ def run_question_two_pass(agent_search, agent_pack, question: str, thread_id: st
     if not structured_response.care_tips or "не найдено" in answer_lower or "не подтверждена" in answer_lower:
         structured_response.care_tips = []
         sources = []
+    
+    # Печать [sources] после контракта (отражает итоговое состояние)
+    print(f"[sources] origin={origin} count={len(sources)}")
     
     print(f"\nОтвет: {structured_response.answer}")
     if structured_response.care_tips:
